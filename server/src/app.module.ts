@@ -6,7 +6,9 @@ import { DiagnosisModule } from './diagnosis/diagnosis.module';
 
 @Module({
   imports: [
-    MongooseModule.forRoot('mongodb://localhost:27017/drssdb'),
+    MongooseModule.forRoot(
+      process.env.MONGODB_URI ?? 'mongodb://localhost:27017/drssdb',
+    ),
     DiagnosisModule,
   ],
   controllers: [AppController],

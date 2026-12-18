@@ -13,34 +13,34 @@ enum WindDirection {
   NW = '북서',
 }
 
+const weatherBackgrounds: { [key: string]: string } = {
+  '01d': 'day-clear-sky.jpg',
+  '01n': 'night-clear-sky.jpg',
+  '02d': 'day-few-clouds.jpg',
+  '02n': 'night-few-clouds.jpg',
+  '03d': 'day-scattered-clouds.jpg',
+  '03n': 'night-scattered-clouds.jpg',
+  '04d': 'day-broken-clouds.jpg',
+  '04n': 'night-broken-clouds.jpg',
+  '09d': 'day-shower-rain.jpg',
+  '09n': 'night-shower-rain.jpg',
+  '10d': 'day-rain.jpg',
+  '10n': 'night-rain.jpg',
+  '11d': 'day-thunderstorm.jpg',
+  '11n': 'night-thunderstorm.jpg',
+  '13d': 'day-snow.jpg',
+  '13n': 'night-snow.jpg',
+  '50d': 'day-mist.jpg',
+  '50n': 'night-mist.jpg',
+};
+
+const API_KEY = process.env.REACT_APP_API_KEY;
+
 const WeatherComponent: React.FC = () => {
   const [weatherData, setWeatherData] = useState<any>(null);
   const [location, setLocation] = useState<{ lat: number; lon: number } | null>(null);
   const [backgroundImage, setBackgroundImage] = useState<string | null>(null);
 
-
-  const API_KEY = process.env.REACT_APP_API_KEY;
-
-  const weatherBackgrounds: { [key: string]: string } = {
-    '01d': 'day-clear-sky.jpg',
-    '01n': 'night-clear-sky.jpg',
-    '02d': 'day-few-clouds.jpg',
-    '02n': 'night-few-clouds.jpg',
-    '03d': 'day-scattered-clouds.jpg',
-    '03n': 'night-scattered-clouds.jpg',
-    '04d': 'day-broken-clouds.jpg',
-    '04n': 'night-broken-clouds.jpg',
-    '09d': 'day-shower-rain.jpg',
-    '09n': 'night-shower-rain.jpg',
-    '10d': 'day-rain.jpg',
-    '10n': 'night-rain.jpg',
-    '11d': 'day-thunderstorm.jpg',
-    '11n': 'night-thunderstorm.jpg',
-    '13d': 'day-snow.jpg',
-    '13n': 'night-snow.jpg',
-    '50d': 'day-mist.jpg',
-    '50n': 'night-mist.jpg',
-  };
 
   const diseaseInfo: { [weatherCondition: string]: string } = {
     Clear: '일반적으로 질병이 발생하지 않습니다.',
@@ -143,7 +143,7 @@ const WeatherComponent: React.FC = () => {
           </div>
           <div className="group">
             <div className="disease-warning">
-              <img src="/images/warning.png" />
+              <img src="/images/warning.png" alt="경고" />
               {/* <p>{diseaseInfo[weatherData.weather[0].main] + ' 주의보' || '없음'} </p> */}
               <p>{getDiseaseInfo(weatherData.weather[0].main)}</p>
             </div>
