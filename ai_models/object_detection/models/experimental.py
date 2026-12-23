@@ -76,7 +76,9 @@ def attempt_load(weights, device=None, inplace=True, fuse=True):
 
     model = Ensemble()
     for w in weights if isinstance(weights, list) else [weights]:
-        ckpt = torch.load(attempt_download(w), map_location='cpu')  # load
+        # 직접 학습시킨 신뢰할 수 있는 가중치만 로드한다. torch>=2.6의
+        # weights_only=True 기본값으로는 DetectionModel 체크포인트를 읽을 수 없다.
+        ckpt = torch.load(attempt_download(w), map_location='cpu', weights_only=False)
         ckpt = (ckpt.get('ema') or ckpt['model']).to(device).float()  # FP32 model
 
         # Model compatibility updates
