@@ -1,0 +1,17 @@
+# export_onnx.py 실행용 (개발 환경 전용, 배포 서버에는 설치하지 않음)
+# CPU 환경에서는 torch CPU 빌드 설치를 권장:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.1
+torchvision>=0.16
+onnx>=1.16
+opencv-python-headless>=4.8
+numpy>=1.26
+Pillow>=10.0
+PyYAML>=6.0
+requests>=2.31
+tqdm>=4.66
+matplotlib>=3.8
+pandas>=2.1
+seaborn>=0.13
+scipy>=1.11
+psutil>=5.9

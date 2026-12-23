@@ -1,18 +1,8 @@
-# 닥터 쑥쑥 AI 서버 (2단계: YOLO 탐지 전용, TensorFlow 캡셔닝 제거)
-# CPU 환경에서는 torch CPU 빌드 설치를 권장:
-#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# 닥터 쑥쑥 AI 서버 (배포용: ONNX Runtime 추론, torch 불필요)
+# ONNX 파일이 없으면 app.py가 PyTorch fallback을 시도하지만,
+# 배포 환경에서는 export_onnx.py로 만든 best_weight.onnx를 함께 둔다.
 Flask>=3.0
 flask-cors>=4.0
-torch>=2.1
-torchvision>=0.16
-opencv-python>=4.8
+onnxruntime>=1.17
 numpy>=1.26
 Pillow>=10.0
-PyYAML>=6.0
-requests>=2.31
-tqdm>=4.66
-matplotlib>=3.8
-pandas>=2.1
-seaborn>=0.13
-scipy>=1.11
-psutil>=5.9

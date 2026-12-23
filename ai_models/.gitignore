@@ -1,0 +1,3 @@
+# ONNX 가중치는 바이너리(약 80MB)라 git에 넣지 않는다. export_onnx.py로 생성한다.
+object_detection/data/weights/*.onnx
+__pycache__/
